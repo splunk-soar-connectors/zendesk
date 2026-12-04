@@ -8,10 +8,6 @@ Minimum Product Version: 7.0.0
 
 This App allows for ticket management on Zendesk
 
-## Connectivity test
-
-The connectivity test sends a request to `/tickets/recent.json` with `per_page=1` to verify the configured Zendesk URL and credentials.
-
 ### Configuration variables
 
 This table lists the configuration variables required to operate Zendesk. These variables are specified when configuring a Zendesk asset in Splunk SOAR.

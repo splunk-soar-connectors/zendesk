@@ -92,8 +92,11 @@ def _lookup_user_name(asset, user_id):
     except ActionFailure:
         return None
 
+    if not isinstance(user_payload, dict):
+        return None
+
     user = user_payload.get("user")
-    return user.get("name") if user else None
+    return user.get("name") if isinstance(user, dict) else None
 
 
 def enrich_ticket_user_names(asset, tickets, name_cache=None):
