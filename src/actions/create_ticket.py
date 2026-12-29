@@ -28,9 +28,9 @@ from soar_sdk.params import Param, Params
 from ..asset import Asset
 from ..helper import (
     enrich_ticket_user_names,
-    request as zendesk_request,
     resolve_custom_fields,
 )
+from ..helper import request as zendesk_request
 
 
 class CreateTicketParams(Params):

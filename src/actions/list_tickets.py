@@ -24,7 +24,8 @@ from soar_sdk.exceptions import ActionFailure
 from soar_sdk.params import Param, Params
 
 from ..asset import Asset
-from ..helper import enrich_ticket_user_names, request as zendesk_request
+from ..helper import enrich_ticket_user_names
+from ..helper import request as zendesk_request
 
 
 class ListTicketsParams(Params):
