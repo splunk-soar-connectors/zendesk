@@ -29,9 +29,7 @@ from ..helper import (
 
 
 class UpdateTicketParams(Params):
-    id: str = Param(
-        description="Ticket ID", primary=True, cef_types=["zendesk ticket id"]
-    )
+    id: str = Param(description="Ticket ID", primary=True, cef_types=["zendesk ticket id"])
     fields: str = Param(description="Json containing field values")
 
 
@@ -63,9 +61,7 @@ class UpdateTicketOutput(PermissiveActionOutput):
     cannot describe.
     """
 
-    id: int = OutputField(
-        column_name="ID", cef_types=["zendesk ticket id"], example_values=[9]
-    )
+    id: int = OutputField(column_name="ID", cef_types=["zendesk ticket id"], example_values=[9])
     url: str = OutputField(
         column_name="URL",
         cef_types=["url", "domain"],
@@ -73,15 +69,11 @@ class UpdateTicketOutput(PermissiveActionOutput):
     )
     subject: str | None = OutputField(column_name="SUBJECT", example_values=["Zeus"])
     status: str = OutputField(column_name="STATUS", example_values=["open"])
-    created_at: str = OutputField(
-        column_name="CREATED AT", example_values=["2016-05-18T22:32:57Z"]
-    )
+    created_at: str = OutputField(column_name="CREATED AT", example_values=["2016-05-18T22:32:57Z"])
     assignee_id_name: str | None = OutputField(
         column_name="ASSIGNEE", example_values=["Herman Edwards"]
     )
-    description: str = OutputField(
-        column_name="DESCRIPTION", example_values=["Remediate quickly"]
-    )
+    description: str = OutputField(column_name="DESCRIPTION", example_values=["Remediate quickly"])
     requester_id_name: str | None = OutputField(
         column_name="REQUESTER", example_values=["Herman Edwards"]
     )
@@ -118,9 +110,7 @@ class UpdateTicketSummary(ActionOutput):
     total_tickets: int
 
 
-def update_ticket(
-    params: UpdateTicketParams, soar: SOARClient, asset: Asset
-) -> UpdateTicketOutput:
+def update_ticket(params: UpdateTicketParams, soar: SOARClient, asset: Asset) -> UpdateTicketOutput:
     if not params.id.isascii() or not params.id.isdecimal() or int(params.id) < 1:
         raise ActionFailure("Ticket ID must be a positive integer")
     try:
@@ -139,8 +129,6 @@ def update_ticket(
     )
     ticket = payload["ticket"]
     enrich_ticket_user_names(asset, [ticket])
-    soar.set_summary(
-        UpdateTicketSummary(updated_ticket_id=int(ticket["id"]), total_tickets=1)
-    )
+    soar.set_summary(UpdateTicketSummary(updated_ticket_id=int(ticket["id"]), total_tickets=1))
     soar.set_message(f"Updated ticket id: {ticket['id']}")
     return UpdateTicketOutput(**ticket)

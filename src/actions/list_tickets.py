@@ -76,15 +76,11 @@ class ListTicketsOutput(PermissiveActionOutput):
         column_name="SUBJECT", example_values=["<b>bold?</b>not bold?"]
     )
     status: str = OutputField(column_name="STATUS", example_values=["open"])
-    created_at: str = OutputField(
-        column_name="CREATED AT", example_values=["2016-05-17T22:16:39Z"]
-    )
+    created_at: str = OutputField(column_name="CREATED AT", example_values=["2016-05-17T22:16:39Z"])
     assignee_id_name: str | None = OutputField(
         column_name="ASSIGNEE", example_values=["Herman Edwards"]
     )
-    description: str = OutputField(
-        column_name="DESCRIPTION", example_values=["㯙㯜㯙㯟"]
-    )
+    description: str = OutputField(column_name="DESCRIPTION", example_values=["㯙㯜㯙㯟"])
     requester_id_name: str | None = OutputField(
         column_name="REQUESTER", example_values=["Herman Edwards"]
     )

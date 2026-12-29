@@ -49,9 +49,7 @@ def make_request(params: MakeRequestParams, asset: Asset) -> MakeRequestOutput:
     """Send a custom request to the Zendesk Support API"""
     method = params.http_method.upper()
     if method not in {"GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"}:
-        raise ActionFailure(
-            "http_method must be GET, POST, PUT, PATCH, DELETE, HEAD, or OPTIONS"
-        )
+        raise ActionFailure("http_method must be GET, POST, PUT, PATCH, DELETE, HEAD, or OPTIONS")
     if (
         not params.endpoint.startswith("/")
         or params.endpoint.startswith("//")

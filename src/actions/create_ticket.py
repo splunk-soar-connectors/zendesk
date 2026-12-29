@@ -67,9 +67,7 @@ class CreateTicketOutput(PermissiveActionOutput):
     cannot describe.
     """
 
-    id: int = OutputField(
-        column_name="ID", cef_types=["zendesk ticket id"], example_values=[1189]
-    )
+    id: int = OutputField(column_name="ID", cef_types=["zendesk ticket id"], example_values=[1189])
     url: str = OutputField(
         column_name="URL",
         cef_types=["url", "domain"],
@@ -77,9 +75,7 @@ class CreateTicketOutput(PermissiveActionOutput):
     )
     subject: str | None = OutputField(column_name="SUBJECT", example_values=["test"])
     status: str = OutputField(column_name="STATUS", example_values=["new"])
-    created_at: str = OutputField(
-        column_name="CREATED AT", example_values=["2018-11-20T13:41:01Z"]
-    )
+    created_at: str = OutputField(column_name="CREATED AT", example_values=["2018-11-20T13:41:01Z"])
     assignee_id_name: str | None = OutputField(column_name="ASSIGNEE")
     description: str = OutputField(column_name="DESCRIPTION", example_values=["QA"])
     requester_id_name: str | None = OutputField(
@@ -127,9 +123,7 @@ def create_ticket(params: CreateTicketParams, soar: SOARClient, asset: Asset):
         if not isinstance(fields, dict):
             raise ActionFailure("fields must contain a JSON object")
         if fields.get("custom_fields"):
-            fields["custom_fields"] = resolve_custom_fields(
-                asset, fields["custom_fields"]
-            )
+            fields["custom_fields"] = resolve_custom_fields(asset, fields["custom_fields"])
         if fields:
             ticket.update(fields)
     payload = zendesk_request(asset, "POST", "/tickets.json", data={"ticket": ticket})

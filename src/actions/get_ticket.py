@@ -23,9 +23,7 @@ from ..helper import enrich_ticket_user_names, request as zendesk_request
 
 
 class GetTicketParams(Params):
-    id: str = Param(
-        description="Ticket ID", primary=True, cef_types=["zendesk ticket id"]
-    )
+    id: str = Param(description="Ticket ID", primary=True, cef_types=["zendesk ticket id"])
 
 
 class CustomFieldsOutput(PermissiveActionOutput):
@@ -56,27 +54,19 @@ class GetTicketOutput(PermissiveActionOutput):
     cannot describe.
     """
 
-    id: int = OutputField(
-        column_name="ID", cef_types=["zendesk ticket id"], example_values=[12]
-    )
+    id: int = OutputField(column_name="ID", cef_types=["zendesk ticket id"], example_values=[12])
     url: str = OutputField(
         column_name="URL",
         cef_types=["url", "domain"],
         example_values=["https://soar.zendesk.com/api/v2/tickets/12.json"],
     )
-    subject: str | None = OutputField(
-        column_name="SUBJECT", example_values=["Zeus detections"]
-    )
+    subject: str | None = OutputField(column_name="SUBJECT", example_values=["Zeus detections"])
     status: str = OutputField(column_name="STATUS", example_values=["open"])
-    created_at: str = OutputField(
-        column_name="CREATED AT", example_values=["2016-05-19T00:15:53Z"]
-    )
+    created_at: str = OutputField(column_name="CREATED AT", example_values=["2016-05-19T00:15:53Z"])
     assignee_id_name: str | None = OutputField(
         column_name="ASSIGNEE", example_values=["Herman Edwards"]
     )
-    description: str = OutputField(
-        column_name="DESCRIPTION", example_values=["Remediate quickly"]
-    )
+    description: str = OutputField(column_name="DESCRIPTION", example_values=["Remediate quickly"])
     requester_id_name: str | None = OutputField(
         column_name="REQUESTER", example_values=["Herman Edwards"]
     )
@@ -113,9 +103,7 @@ class GetTicketSummary(ActionOutput):
     total_tickets: int
 
 
-def get_ticket(
-    params: GetTicketParams, soar: SOARClient, asset: Asset
-) -> GetTicketOutput:
+def get_ticket(params: GetTicketParams, soar: SOARClient, asset: Asset) -> GetTicketOutput:
     if not params.id.isascii() or not params.id.isdecimal() or int(params.id) < 1:
         raise ActionFailure("Ticket ID must be a positive integer")
     payload = zendesk_request(asset, "GET", f"/tickets/{params.id}.json")
@@ -123,7 +111,5 @@ def get_ticket(
         raise ActionFailure("No data found")
     ticket = payload["ticket"]
     enrich_ticket_user_names(asset, [ticket])
-    soar.set_summary(
-        GetTicketSummary(queried_ticket_id=int(ticket["id"]), total_tickets=1)
-    )
+    soar.set_summary(GetTicketSummary(queried_ticket_id=int(ticket["id"]), total_tickets=1))
     return GetTicketOutput(**ticket)

@@ -75,30 +75,20 @@ class RunQueryOutput(PermissiveActionOutput):
     cannot describe.
     """
 
-    id: int = OutputField(
-        column_name="ID", cef_types=["zendesk ticket id"], example_values=[1188]
-    )
+    id: int = OutputField(column_name="ID", cef_types=["zendesk ticket id"], example_values=[1188])
     url: str = OutputField(
         column_name="URL",
         cef_types=["url", "domain"],
         example_values=["https://soar.zendesk.com/api/v2/tickets/1188.json"],
     )
-    subject: str | None = OutputField(
-        column_name="SUBJECT", example_values=["moshah ticket"]
-    )
+    subject: str | None = OutputField(column_name="SUBJECT", example_values=["moshah ticket"])
     status: str = OutputField(column_name="STATUS", example_values=["open"])
-    created_at: str = OutputField(
-        column_name="CREATED AT", example_values=["2018-11-20T10:09:01Z"]
-    )
+    created_at: str = OutputField(column_name="CREATED AT", example_values=["2018-11-20T10:09:01Z"])
     assignee_id_name: str | None = OutputField(
         column_name="ASSIGNEE", example_values=["Herman Edwards"]
     )
-    description: str = OutputField(
-        column_name="DESCRIPTION", example_values=["ticket for moshah"]
-    )
-    requester_id_name: str | None = OutputField(
-        column_name="REQUESTER", example_values=["MOSHAH"]
-    )
+    description: str = OutputField(column_name="DESCRIPTION", example_values=["ticket for moshah"])
+    requester_id_name: str | None = OutputField(column_name="REQUESTER", example_values=["MOSHAH"])
 
     allow_attachments: bool
     allow_channelback: bool = OutputField(example_values=[False, True])
@@ -133,9 +123,7 @@ class RunQuerySummary(ActionOutput):
     returned_tickets: int
 
 
-def run_query(
-    params: RunQueryParams, soar: SOARClient, asset: Asset
-) -> list[RunQueryOutput]:
+def run_query(params: RunQueryParams, soar: SOARClient, asset: Asset) -> list[RunQueryOutput]:
     payload = zendesk_request(
         asset,
         "GET",

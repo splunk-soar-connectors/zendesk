@@ -40,16 +40,12 @@ def request(
     secret = asset.password or asset.api_token
     if not secret:
         raise ActionFailure("Please specify one of either 'Password' or 'API Token'")
-    username = asset.username + (
-        "/token" if asset.api_token and not asset.password else ""
-    )
+    username = asset.username + ("/token" if asset.api_token and not asset.password else "")
     url = f"{base_url}{endpoint}"
     if params:
         parsed_endpoint = urlsplit(url)
         extra_query = urlencode(params, doseq=True)
-        combined_query = "&".join(
-            part for part in (parsed_endpoint.query, extra_query) if part
-        )
+        combined_query = "&".join(part for part in (parsed_endpoint.query, extra_query) if part)
         url = urlunsplit(parsed_endpoint._replace(query=combined_query))
 
     request_headers = httpx2.Headers(
@@ -80,9 +76,7 @@ def request(
     except ValueError as exc:
         raise ActionFailure("Unable to parse response as JSON") from exc
     if not 200 <= response.status_code < 400:
-        raise ActionFailure(
-            f"Zendesk API error ({response.status_code}): {json.dumps(payload)}"
-        )
+        raise ActionFailure(f"Zendesk API error ({response.status_code}): {json.dumps(payload)}")
     return payload
 
 
@@ -132,9 +126,7 @@ def resolve_custom_fields(asset, custom_fields):
     while endpoint:
         page = (endpoint, tuple(sorted(params.items())))
         if page in seen_pages:
-            raise ActionFailure(
-                "Unable to safely retrieve the complete ticket field catalog"
-            )
+            raise ActionFailure("Unable to safely retrieve the complete ticket field catalog")
         seen_pages.add(page)
         response = request(asset, "GET", endpoint, params=params)
         ticket_fields.extend(response.get("ticket_fields", []))
@@ -148,9 +140,7 @@ def resolve_custom_fields(asset, custom_fields):
             or next_page_url.netloc != base_url.netloc
             or not next_page_url.path.startswith("/api/v2/")
         ):
-            raise ActionFailure(
-                "Unable to safely retrieve the complete ticket field catalog"
-            )
+            raise ActionFailure("Unable to safely retrieve the complete ticket field catalog")
         endpoint = next_page_url.path[len("/api/v2") :]
         params = dict(parse_qsl(next_page_url.query, keep_blank_values=True))
 
